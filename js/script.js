@@ -64,14 +64,14 @@ function render(){
                 //     pacmap.innerHTML += '<div class="pacman"></div>';
                 //     break;
                 case 4:
-                    pacmap.innerHTML += '<div class="ghost-wall" id="pm${i}-${j}"></div>';
+                    pacmap.innerHTML += `<div class="ghost-wall" id="pm${i}-${j}"></div>`;
                     break;
             }
         }
     }
 }
 
-render(map);
+render();
 
 // pacmap.innerHTML += '<div class="pacman"><img src="pacman0.png" alt="pacman"></div>';
 
@@ -87,7 +87,7 @@ pacmanDiv.style.top = pacmanY * blockHeight + "%";
 // mapMat[pacmanX][pacmanY] = 4;
 let direction;
 // let pacSpeed = 0.5;
-let points = 0;
+// let points = 0;
 let pointElement = document.querySelector("#points");
 
 let pacImg = document.querySelector("img");
@@ -127,7 +127,7 @@ function movimiento (){
             pacImg.src = "images/pacman1.png";
             if (map[pacmanY][pacmanX+1] != 0 && map[pacmanY][pacmanX+1] !=4){
                 pacmanX ++;
-                pacmanDiv.style.left = pacmanX * blockHeight + "%";
+                pacmanDiv.style.left = pacmanX * blockWidth + "%";
             }
             break;
         case "down":
@@ -141,7 +141,7 @@ function movimiento (){
             pacImg.src = "images/pacman2.png";
             if (map[pacmanY][pacmanX-1] != 0 && map[pacmanY][pacmanX-1] !=4){
                 pacmanX --;
-                pacmanDiv.style.left = pacmanX * blockHeight + "%";
+                pacmanDiv.style.left = pacmanX * blockWidth + "%";
             }
             break;
     }
@@ -250,10 +250,10 @@ function addCherry () {
     let cherrySpot1 = document.querySelector("#pm5-13");
     let cherrySpot2 = document.querySelector("#pm23-14");
 
-    if (pacmanY >= 14 && (map[5][13] != 6 || map[5][13] != 6)) {
+    if (pacmanY >= 14 && (map[5][13] != 6 || map[23][14] != 6)) {
         cherrySpot1.innerHTML = '<img src="images/cherry.png" alt="cherry" class="cherry cherry-container">';
         map[5][13] = 6;
-    } else if (pacmanY < 14 && (map[5][13] != 6 || map[5][13] != 6)){
+    } else if (pacmanY < 14 && (map[5][13] != 6 || map[23][14] != 6)){
         cherrySpot2.innerHTML = '<img src="images/cherry.png" alt="cherry" class="cherry cherry-container">';
         map[23][14] = 6;
     }
